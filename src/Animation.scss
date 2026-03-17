@@ -1,0 +1,58 @@
+// Animation starts from 0% to 100%. For eg like loading.
+// opacity is the brightness 0 is least  and 1 is maximum.
+// We can give percentage like 0, 50, 100 or 0, 25, 45, 60, 100.
+@keyframes fadeIn{
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+// In animation key ease-in-out which will start with fast then slows down and then at end it fasts.
+.fade-in{
+    animation: fadeIn 5s ease-in-out;
+}
+//  infinite alternate is the the box will move from left to right for % and again right to left infinitely as a loop.
+//  we need to give position relative because the box needs to move in the background.
+//  We can give any animation name with @keyframes as keyword for animation.
+// position relative is used when we want the object to move.
+@keyframes slideRight{
+    0%{
+        margin-left: 0;
+    }
+    50%{
+        left:150px;
+    }
+    100%{
+        left: 300px;
+    }
+}
+.slide{
+    width: 100px;
+    height:100px;
+    background-color: red;
+    position: relative;
+    animation: slideRight 3s infinite alternate;
+}
+// For rotating we need to use transforms as keyword. rotate() is the key for transform. 
+// linear is used when we don't want to lag or stop for second.
+//  linear infinite is that it rotates the box in 360 degree.
+//  Here, we are not using position relative because box is fixed.
+@keyframes Rotate{
+    0%{
+        transform: rotate(0deg);
+    }
+    50%{
+        transform: rotate(180deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}
+.rotate{
+    width: 100px;
+    height:100px;
+    background-color: blueviolet;
+    animation: Rotate 5s linear infinite;
+}
